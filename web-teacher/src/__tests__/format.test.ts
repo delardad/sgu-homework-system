@@ -50,7 +50,7 @@ describe('web-teacher: вспомогательные функции и бейд
     const iso = '2026-05-10T11:30:00.000Z';
     assert.equal(formatDateTimeRu(iso), '10.05.2026, 14:30');
     assert.match(formatDateRu('2026-05-10T22:30:00.000Z'), /^11 мая 2026/);
-    assert.equal(getInitials('Скоробогатова Лия Геннадьевна'), 'СЛ');
+    assert.equal(getInitials('Скоробогатова Лия Годерзовна'), 'СЛ');
     assert.equal(getTodayDayOfWeekMoscow(new Date('2026-05-10T22:30:00.000Z')), 1);
 
     const nowMs = Date.parse('2026-05-10T10:00:00.000Z');

@@ -119,7 +119,7 @@ describe('Сквозной E2E-сценарий: Куратор Скоробог
     assert.equal(studentLoginRes.headers.get('access-control-allow-origin'), studentOrigin);
     const studentAuth = (await studentLoginRes.json()) as LoginResponseDto;
     assert.equal(studentAuth.user.groupName, '25-КИС-1');
-    assert.equal(studentAuth.user.curatorName, 'Скоробогатова Лия Геннадьевна');
+    assert.equal(studentAuth.user.curatorName, 'Скоробогатова Лия Годерзовна');
 
     const initialNotifRes = await fetch(`${apiBaseUrl}/api/v1/student/notifications`, {
       headers: { Authorization: `Bearer ${studentAuth.accessToken}`, Origin: studentOrigin },

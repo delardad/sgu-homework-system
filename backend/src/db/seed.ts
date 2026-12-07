@@ -4,6 +4,7 @@
  */
 import { SGU_PAIR_TIME_PRESETS, type ScheduleWeekType } from '@sgu-homework/shared';
 import bcrypt from 'bcryptjs';
+import { and, eq } from 'drizzle-orm';
 import { pathToFileURL } from 'node:url';
 import { getEnv } from '../config/env.js';
 import { createDatabaseConnection, type AppDb } from './index.js';
@@ -79,6 +80,16 @@ export async function seedDatabase(
 ): Promise<SeedResult> {
   const existingUsers = await db.select({ id: users.id }).from(users).limit(1);
   if (existingUsers.length > 0 && !options.forceReset) {
+    // Синхронизируем исправление отчества куратора в уже проинициализированной демо-БД без перезаписи данных.
+    await db
+      .update(users)
+      .set({ fullName: 'Скоробогатова Лия Годерзовна' })
+      .where(
+        and(
+          eq(users.login, 'skorobogatova'),
+          eq(users.fullName, 'Скоробогатова Лия Геннадьевна'),
+        ),
+      );
     return {
       skipped: true,
       groupsCreated: 0,
@@ -114,7 +125,7 @@ export async function seedDatabase(
       await tx.delete(groups);
     }
 
-    // 1. Администратор УЭТК и куратор группы 25-КИС-1 Скоробогатова Лия Геннадьевна
+    // 1. Администратор УЭТК и куратор группы 25-КИС-1 Скоробогатова Лия Годерзовна
     const insertedStaff = await tx
       .insert(users)
       .values([
@@ -130,7 +141,7 @@ export async function seedDatabase(
         {
           login: 'skorobogatova',
           passwordHash: teacherHash,
-          fullName: 'Скоробогатова Лия Геннадьевна',
+          fullName: 'Скоробогатова Лия Годерзовна',
           role: 'teacher',
           groupId: null,
           approvalStatus: 'approved',

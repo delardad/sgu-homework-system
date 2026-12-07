@@ -237,7 +237,7 @@ describe('Backend REST API (PGlite + Drizzle + Fastify · группа 25-КИС
       headers: { authorization: `Bearer ${adminAuth.accessToken}` },
     });
     const kis1 = (groupsRes.json() as GroupDto[]).find((g) => g.name === '25-КИС-1')!;
-    assert.equal(kis1.curatorName, 'Скоробогатова Лия Геннадьевна');
+    assert.equal(kis1.curatorName, 'Скоробогатова Лия Годерзовна');
 
     const createdRes = await app.inject({
       method: 'POST',
@@ -276,7 +276,7 @@ describe('Backend REST API (PGlite + Drizzle + Fastify · группа 25-КИС
     assert.equal(withConsentRes.statusCode, 200);
     const consentData = withConsentRes.json() as LoginResponseDto;
     assert.ok(consentData.user.consentAcceptedAt);
-    assert.equal(consentData.user.curatorName, 'Скоробогатова Лия Геннадьевна');
+    assert.equal(consentData.user.curatorName, 'Скоробогатова Лия Годерзовна');
 
     const badPassRes = await app.inject({
       method: 'POST',
@@ -325,7 +325,7 @@ describe('Backend REST API (PGlite + Drizzle + Fastify · группа 25-КИС
     assert.equal(studentAuth.user.fullName, 'Дронов Дмитрий Игоревич');
     assert.equal(studentAuth.user.role, 'student');
     assert.equal(studentAuth.user.groupName, '25-КИС-1');
-    assert.equal(studentAuth.user.curatorName, 'Скоробогатова Лия Геннадьевна');
+    assert.equal(studentAuth.user.curatorName, 'Скоробогатова Лия Годерзовна');
     assert.equal('passwordHash' in (studentAuth.user as unknown as Record<string, unknown>), false);
 
     // Refresh token + /auth/me
@@ -344,7 +344,7 @@ describe('Backend REST API (PGlite + Drizzle + Fastify · группа 25-КИС
     });
     assert.equal(meRes.statusCode, 200);
     assert.equal(meRes.json().login, 'delar');
-    assert.equal(meRes.json().curatorName, 'Скоробогатова Лия Геннадьевна');
+    assert.equal(meRes.json().curatorName, 'Скоробогатова Лия Годерзовна');
 
     // Реальное расписание 25-КИС-1: среда имеет разные 4-е пары для верхней и нижней недели, пятница пуста
     const [upperSchedRes, lowerSchedRes] = await Promise.all([
@@ -596,7 +596,7 @@ describe('Backend REST API (PGlite + Drizzle + Fastify · группа 25-КИС
         payload: { name: '25-ТЕСТ-IDOR', course: 2, curatorId: tAuth.user.id },
       })
     ).json() as GroupDto;
-    assert.equal(testGroup.curatorName, 'Скоробогатова Лия Геннадьевна');
+    assert.equal(testGroup.curatorName, 'Скоробогатова Лия Годерзовна');
 
     const meta = (
       await app.inject({
@@ -1189,7 +1189,7 @@ describe('Backend REST API (PGlite + Drizzle + Fastify · группа 25-КИС
     assert.equal(approvedLoginRes.statusCode, 200);
     assert.equal(
       (approvedLoginRes.json() as LoginResponseDto).user.curatorName,
-      'Скоробогатова Лия Геннадьевна',
+      'Скоробогатова Лия Годерзовна',
     );
 
     // 6. Массовый импорт CSV администратором
