@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sgu-homework-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sgu_homework}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_dev_postgres_password_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-sgu_homework_db}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8"
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - sgu_homework_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-sgu_homework} -d ${POSTGRES_DB:-sgu_homework_db}"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  sgu_homework_pgdata:
+    name: sgu_homework_pgdata

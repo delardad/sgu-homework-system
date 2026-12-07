@@ -1,0 +1,63 @@
+# --- Local PGlite data ---
+.data/
+backend/.data/
+
+# --- Secrets & Credentials (NEVER commit) ---
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+secrets.*
+credentials.json
+service-account*.json
+local.properties
+
+# --- Android / Kotlin / Gradle ---
+.gradle/
+build/
+**/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+.idea/
+*.iml
+captures/
+.cxx/
+.externalNativeBuild/
+
+# --- Node.js / Web / Next.js ---
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Audit artifacts, media, archives & OS junk ---
+AUDIT_SNAPSHOT.md
+*.mp4
+*.zip
+*.tar.gz
+*.7z
+.DS_Store
+Thumbs.db
+desktop.ini

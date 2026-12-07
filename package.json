@@ -1,0 +1,35 @@
+{
+  "name": "sgu-homework-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Информационная система проверки домашнего задания (УЭТК СГУ)",
+  "workspaces": [
+    "shared",
+    "backend",
+    "web-teacher",
+    "mobile-student"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev:all": "node scripts/start-mvp.mjs",
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:web": "npm run dev --workspace=web-teacher",
+    "dev:mobile": "npm run dev --workspace=mobile-student",
+    "build": "npm run build --workspace=shared && npm run build --workspace=backend && npm run build --workspace=web-teacher && npm run build --workspace=mobile-student",
+    "typecheck": "npm run build --workspace=shared && npm run typecheck --workspace=backend && npm run typecheck --workspace=web-teacher && npm run typecheck --workspace=mobile-student",
+    "lint": "npm run lint --workspace=shared && npm run lint --workspace=backend && npm run lint --workspace=web-teacher && npm run lint --workspace=mobile-student",
+    "test": "npm test --workspace=shared && npm test --workspace=backend && npm test --workspace=web-teacher && npm test --workspace=mobile-student",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:generate": "npm run db:generate --workspace=backend",
+    "db:migrate": "npm run db:migrate --workspace=backend",
+    "db:seed": "npm run db:seed --workspace=backend",
+    "openapi:export": "npm run openapi:export --workspace=backend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}

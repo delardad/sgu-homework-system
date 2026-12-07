@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Учебный дневник</string>
+    <string name="title_activity_main">Учебный дневник</string>
+    <string name="package_name">ru.student.dzdiary</string>
+    <string name="custom_url_scheme">ru.student.dzdiary</string>
+</resources>
